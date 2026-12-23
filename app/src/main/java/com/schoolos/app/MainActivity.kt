@@ -13,7 +13,7 @@ class MainActivity : Activity() {
     private val bg = Color.rgb(15, 17, 29)
     private val panel = Color.rgb(27, 30, 48)
     private val accent = Color.rgb(155, 110, 255)
-    private val text = Color.rgb(245, 244, 255)
+    private val fg = Color.rgb(245, 244, 255)
     private val muted = Color.rgb(165, 166, 190)
     private lateinit var body: LinearLayout
     private var current = "День"
@@ -33,7 +33,7 @@ class MainActivity : Activity() {
         val header = TextView(this).apply {
             text = "SchoolOS"
             textSize = 25f
-            setTextColor(text)
+            setTextColor(fg)
             typeface = Typeface.DEFAULT_BOLD
             setPadding(dp(20), dp(22), dp(20), dp(5))
         }
@@ -88,7 +88,7 @@ class MainActivity : Activity() {
             text = value
             textSize = 22f
             typeface = Typeface.DEFAULT_BOLD
-            setTextColor(text)
+            setTextColor(fg)
             setPadding(0, dp(8), 0, dp(14))
         })
     }
@@ -103,7 +103,7 @@ class MainActivity : Activity() {
             text = heading
             textSize = 17f
             typeface = Typeface.DEFAULT_BOLD
-            setTextColor(text)
+            setTextColor(fg)
         })
         box.addView(TextView(this).apply {
             text = detail
