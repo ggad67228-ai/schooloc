@@ -2,11 +2,11 @@ package com.schoolos.app
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.graphics.Color
 import android.graphics.Typeface
 import android.view.Gravity
-import android.view.View
 import android.widget.*
 
 class MainActivity : Activity() {
@@ -53,13 +53,13 @@ class MainActivity : Activity() {
             setBackgroundColor(panel)
             gravity = Gravity.CENTER
         }
-        listOf("День", "Расписание", "Д/З", "Оценки").forEach { label ->
+        listOf("День", "Расписание", "Д/З", "Оценки", "АСУ РСО").forEach { label ->
             val button = TextView(this).apply {
                 text = label
-                textSize = 13f
+                textSize = if (label == "АСУ РСО") 11f else 12f
                 gravity = Gravity.CENTER
                 setTextColor(if (label == current) accent else muted)
-                setPadding(dp(5), dp(16), dp(5), dp(16))
+                setPadding(dp(2), dp(16), dp(2), dp(16))
                 setOnClickListener {
                     current = label
                     showSection()
@@ -135,7 +135,7 @@ class MainActivity : Activity() {
             "День" -> {
                 title("Сегодня")
                 card("Добро пожаловать!", "Здесь будут ближайшие уроки и домашние задания.")
-                card("Подключение NetSchool", "Интеграция пока не настроена. Данные не синхронизируются автоматически.")
+                card("NetSchool", "Подключение к региональному дневнику находится во вкладке «АСУ РСО».")
                 action("Открыть расписание") { current = "Расписание"; showSection() }
             }
             "Расписание" -> {
@@ -154,6 +154,15 @@ class MainActivity : Activity() {
                 title("Оценки")
                 card("Мои результаты", "Оценки и средний балл появятся здесь после добавления.")
                 action("＋ Добавить оценку") { addGrade() }
+            }
+            "АСУ РСО" -> {
+                title("Подключение NetSchool")
+                card("Самарская область · Тольятти", "Для твоего региона используется АСУ РСО. Откроется официальный портал https://asurso.ru.")
+                card("Безопасность", "Вход выполняется на официальном сайте. SchoolOS не просит присылать пароль и не сохраняет его.")
+                card("Важно", "Пока это вход в портал внутри SchoolOS. Автоматический перенос оценок, расписания и Д/З в собственные вкладки ещё не включён: для него нужен разрешённый API-доступ.")
+                action("Открыть АСУ РСО") {
+                    startActivity(Intent(this, PortalActivity::class.java))
+                }
             }
         }
     }
